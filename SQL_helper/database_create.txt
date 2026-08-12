@@ -1,0 +1,47 @@
+﻿CREATE DATABASE PhoneBookDB;
+GO
+USE PhoneBookDB;
+GO
+CREATE TABLE Contacts (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL,
+    Phone NVARCHAR(20) NOT NULL
+);
+
+
+-- إضافة
+CREATE PROC AddContact
+    @Name NVARCHAR(100),
+    @Phone NVARCHAR(20)
+AS
+    INSERT INTO Contacts (Name, Phone) VALUES (@Name, @Phone);
+GO
+
+-- تعديل
+CREATE PROC UpdateContact
+    @ID INT,
+    @Name NVARCHAR(100),
+    @Phone NVARCHAR(20)
+AS
+    UPDATE Contacts SET Name = @Name, Phone = @Phone WHERE ID = @ID;
+GO
+
+-- حذف
+CREATE PROC DeleteContact
+    @ID INT
+AS
+    DELETE FROM Contacts WHERE ID = @ID;
+GO
+
+-- بحث بالاسم
+CREATE PROC SearchByName
+    @Name NVARCHAR(100)
+AS
+    SELECT * FROM Contacts WHERE Name LIKE '%' + @Name + '%';
+GO
+
+-- جلب الكل
+CREATE PROC GetAllContacts
+AS
+    SELECT * FROM Contacts ORDER BY Name;
+GO
